@@ -1,14 +1,13 @@
 // ✅ Jogos cadastrados (6 a 8 dezenas)
 const jogos = [
-  [1, 11, 20, 30, 31, 38, 47, 49, 54],
-  [2, 3, 16, 17, 19, 25, 36, 39],
-  [26, 29, 41, 45, 46, 56, 59],
-  [1, 6, 12, 35, 48, 51, 55],
-  [2, 5, 9, 32, 33, 37, 44],
-  [10, 15, 24, 38, 52, 57, 58],
-  [8, 21, 23, 34, 36, 43, 53],
-  [7, 14, 27, 28, 50, 54, 60],
-  [4, 13, 18, 22, 39, 40, 42],
+    [10, 13, 22, 27, 30, 33, 44, 59],
+    [ 3, 10, 17, 35, 38, 41, 53, 59],
+    [ 8, 24, 30, 35, 44, 49, 53, 56],
+    [ 3,  5,  8, 10, 13, 24, 30, 38],
+    [ 3, 16, 17, 22, 33, 35, 49, 56],
+    [ 5,  8, 16, 27, 41, 49, 53, 59],
+    [ 5, 22, 24, 27, 33, 38, 41, 56],
+    [13, 16, 17, 24, 27, 38, 44, 49]
 ];
 
 const MIN_DEZENAS = 6;
@@ -18,6 +17,8 @@ const ids = ["r1", "r2", "r3", "r4", "r5", "r6"];
 const elMsg = document.getElementById("msg");
 const elResultado = document.getElementById("resultado");
 const btnLimpar = document.getElementById("btnLimpar");
+const btnConcurso3100 = document.getElementById("btnConcurso3100");
+const btnConcurso3099 = document.getElementById("btnConcurso3099");
 const btnTema = document.getElementById("themeToggle");
 const themeIcon = btnTema?.querySelector(".theme-icon");
 const themeLabel = btnTema?.querySelector(".theme-label");
@@ -25,6 +26,9 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const gameCount = document.getElementById("gameCount");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktopQuery = window.matchMedia("(min-width: 721px)");
+const API_MEGA_SENA = "https://loteriascaixa-api.herokuapp.com/api/megasena";
+const CONCURSO_VIRADA = 3100;
+const CONCURSO_TESTE = 3099;
 
 const PREMIO_CELEBRACAO = {
   QUADRA: { duracaoMs: 4000, dinheiro: 0, painel: 8, dourados: 20 },
@@ -80,6 +84,8 @@ let senaTimers = [];
 let senaEscHandler = null;
 
 btnLimpar?.addEventListener("click", limpar);
+btnConcurso3100?.addEventListener("click", () => buscarConcursoMegaSena(CONCURSO_VIRADA));
+btnConcurso3099?.addEventListener("click", () => buscarConcursoMegaSena(CONCURSO_TESTE));
 
 function atualizarControleTema() {
   const temaClaro = document.documentElement.dataset.theme === "light";
@@ -158,6 +164,71 @@ function renderStatus(mensagem, numeros = "") {
 
   elMsg.classList.remove("status-with-numbers");
   elMsg.textContent = mensagem;
+}
+
+function alternarEstadoBotoesConsulta(carregando) {
+  if (btnConcurso3100) btnConcurso3100.disabled = carregando;
+  if (btnConcurso3099) btnConcurso3099.disabled = carregando;
+}
+
+function preencherResultadoComDezenas(dezenas) {
+  ids.forEach((id, idx) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = pad2(dezenas[idx]);
+  });
+  atualizarConferencia();
+}
+
+function extrairDezenasDoConcurso(payload) {
+  const dezenasRaw = Array.isArray(payload?.dezenas)
+    ? payload.dezenas
+    : Array.isArray(payload?.listaDezenas)
+      ? payload.listaDezenas
+      : [];
+
+  const dezenas = dezenasRaw
+    .map(valor => parseInt(String(valor), 10))
+    .filter(numero => Number.isInteger(numero) && numero >= 1 && numero <= 60);
+
+  if (new Set(dezenas).size !== 6) return null;
+
+  dezenas.sort((a, b) => a - b);
+  return dezenas;
+}
+
+async function buscarConcursoMegaSena(numeroConcurso) {
+  encerrarCelebracaoAtiva(true);
+  premioAnimado = "";
+  alternarEstadoBotoesConsulta(true);
+  renderStatus(`Consultando concurso ${numeroConcurso}...`);
+
+  try {
+    const response = await fetch(`${API_MEGA_SENA}/${numeroConcurso}`);
+
+    if (!response.ok) {
+      if (response.status === 404 && numeroConcurso === CONCURSO_VIRADA) {
+        renderStatus(`Concurso ${CONCURSO_VIRADA} ainda sem resultado. Use o botão "Testar ${CONCURSO_TESTE}".`);
+        return;
+      }
+
+      throw new Error(`Falha ao consultar concurso ${numeroConcurso} (${response.status}).`);
+    }
+
+    const payload = await response.json();
+    const dezenas = extrairDezenasDoConcurso(payload);
+
+    if (!dezenas) {
+      throw new Error(`Concurso ${numeroConcurso} não retornou 6 dezenas válidas.`);
+    }
+
+    preencherResultadoComDezenas(dezenas);
+  } catch (error) {
+    console.error(error);
+    renderStatus(`Não foi possível consultar o concurso ${numeroConcurso}.`);
+  } finally {
+    alternarEstadoBotoesConsulta(false);
+  }
 }
 
 function limparTimersSena() {

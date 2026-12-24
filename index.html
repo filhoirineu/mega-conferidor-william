@@ -12,12 +12,12 @@
             document.documentElement.dataset.theme = savedTheme || preferredTheme;
         })();
     </script>
-    <title>Bolão do William e amigos — Conferidor Mega-Sena</title>
+    <title>Bolão do William e Amigos — Conferidor Mega-Sena</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -28,7 +28,7 @@
             <div class="brand">
                 <span class="brand-mark" aria-hidden="true">WA</span>
                 <div>
-                    <p class="eyebrow">Bolão do William e amigos</p>
+                    <p class="eyebrow">Bolão do William e Amigos</p>
                     <h1>Conferidor <span>Mega-Sena</span><small>Todo mundo no mesmo volante</small></h1>
                 </div>
             </div>
@@ -48,9 +48,17 @@
                         <p class="section-kicker">Resultado oficial</p>
                         <h2 id="resultado-title">Dezenas sorteadas</h2>
                     </div>
-                    <button class="clear-button" id="btnLimpar" type="button" aria-label="Limpar resultado">
-                        Limpar
-                    </button>
+                    <div class="card-actions">
+                        <button class="load-button" id="btnConcurso3100" type="button" aria-label="Buscar concurso 3100">
+                            Buscar 3100
+                        </button>
+                        <button class="load-button secondary" id="btnConcurso3099" type="button" aria-label="Buscar concurso 3099 para teste">
+                            Testar 3099
+                        </button>
+                        <button class="clear-button" id="btnLimpar" type="button" aria-label="Limpar resultado">
+                            Limpar
+                        </button>
+                    </div>
                 </div>
 
                 <div class="number-grid" aria-label="Dezenas do resultado">
@@ -77,8 +85,27 @@
         </div>
 
         <footer class="footer muted">
-            <span>Bolão do William e amigos</span>
-            <span>feito para conferir rápido no dia do sorteio</span>
+            <span>Bolão do William e Amigos</span>
+            <nav class="contact-links" aria-label="Contatos">
+                <a class="profile-link" href="mailto:irineuacfilho@gmail.com" aria-label="Enviar e-mail para Irineu Filho" title="E-mail">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 5h18v14H3z"></path>
+                        <path d="m3 6 9 7 9-7"></path>
+                    </svg>
+                </a>
+                <a class="profile-link" href="https://github.com/filhoirineu" target="_blank" rel="noopener noreferrer" aria-label="Abrir GitHub de Irineu Filho" title="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.4 9.4 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path>
+                    </svg>
+                </a>
+                <a class="profile-link" href="https://www.instagram.com/filhoirineu/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Irineu Filho" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="17.5" cy="6.5" r="1" class="icon-dot"></circle>
+                    </svg>
+                </a>
+            </nav>
         </footer>
     </main>
 
