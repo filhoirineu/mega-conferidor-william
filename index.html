@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("mega-theme");
+            const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            document.documentElement.dataset.theme = savedTheme || preferredTheme;
+        })();
+    </script>
+    <title>Bolão do William e amigos — Conferidor Mega-Sena</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="app-shell">
+        <header class="masthead">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">WA</span>
+                <div>
+                    <p class="eyebrow">Bolão do William e amigos</p>
+                    <h1>Conferidor <span>Mega-Sena</span><small>Todo mundo no mesmo volante</small></h1>
+                </div>
+            </div>
+            <div class="theme-area">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema" title="Alternar tema claro ou escuro">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                    <span class="theme-label">Modo escuro</span>
+                    <span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span>
+                </button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <section class="card result-card" aria-labelledby="resultado-title">
+                <div class="card-heading">
+                    <div>
+                        <p class="section-kicker">Resultado oficial</p>
+                        <h2 id="resultado-title">Dezenas sorteadas</h2>
+                    </div>
+                    <button class="clear-button" id="btnLimpar" type="button" aria-label="Limpar resultado">
+                        Limpar
+                    </button>
+                </div>
+
+                <div class="number-grid" aria-label="Dezenas do resultado">
+                    <label for="r1"><span>01</span><input id="r1" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off"></label>
+                    <label for="r2"><span>02</span><input id="r2" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off"></label>
+                    <label for="r3"><span>03</span><input id="r3" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off"></label>
+                    <label for="r4"><span>04</span><input id="r4" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off"></label>
+                    <label for="r5"><span>05</span><input id="r5" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off"></label>
+                    <label for="r6"><span>06</span><input id="r6" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off"></label>
+                </div>
+
+                <div id="msg" class="status-message" role="status" aria-live="polite"></div>
+            </section>
+
+            <section class="card games-card" aria-labelledby="jogos-title">
+                <div class="games-heading">
+                    <div>
+                        <p class="section-kicker">Palpites do grupo</p>
+                    </div>
+                    <span class="game-count" id="gameCount">9 jogos</span>
+                </div>
+                <div id="resultado"></div>
+            </section>
+        </div>
+
+        <footer class="footer muted">
+            <span>Bolão do William e amigos</span>
+            <span>feito para conferir rápido no dia do sorteio</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
